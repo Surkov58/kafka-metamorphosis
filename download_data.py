@@ -30,7 +30,7 @@ SPECIES = {
     "sojka": 'gen:Garrulus sp:glandarius q:">C"',
 }
 
-MAX_PER_SPECIES = 40      # how many recordings we keep per species
+MAX_PER_SPECIES = 80      # how many recordings we keep per species
 MAX_LENGTH_S = 120        # skip very long recordings (seconds)
 PAUSE_S = 1.0             # pause between downloads, be nice to the server
 
@@ -98,6 +98,8 @@ def main():
         folder.mkdir(exist_ok=True)
 
         recordings = [rec for rec in search(query, api_key) if is_usable(rec)]
+        # Oldest first: new uploads on xeno-canto do not change our data set.
+        recordings.sort(key=lambda rec: int(rec["id"]))
         recordings = recordings[:MAX_PER_SPECIES]
         print(f"  using {len(recordings)} recordings")
 
